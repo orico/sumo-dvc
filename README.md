@@ -17,7 +17,7 @@ Hover any of them for a tooltip that says which tool tracks it.
 ## Install
 
 - **Cursor, VSCodium, Windsurf and other Open VSX editors:** search for **Sumo DVC** in the Extensions panel, or see [Open VSX](https://open-vsx.org/extension/orico/sumo-dvc).
-- **VS Code:** search for **Sumo DVC** in the Extensions panel, or see the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=orico.sumo-dvc).
+- **VS Code:** download `sumo-dvc-<version>.vsix` from the [latest release](https://github.com/orico/sumo-dvc/releases/latest), then run **Extensions: Install from VSIX…** from the Command Palette. (A Visual Studio Marketplace listing is planned.)
 
 Neither DVC nor Git LFS needs to be installed. Sumo DVC reads the files they leave in your repository; for LFS it only needs `git`.
 

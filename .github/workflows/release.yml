@@ -81,7 +81,13 @@ jobs:
       - name: Publish to the Visual Studio Marketplace
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce publish --packagePath "${{ needs.package.outputs.vsix }}" -p "$VSCE_PAT"
+        run: |
+          # The Marketplace is optional: without its token the release still goes to Open VSX and GitHub.
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::warning::VSCE_PAT is not set, so this release is not published to the Visual Studio Marketplace."
+            exit 0
+          fi
+          npx --yes @vscode/vsce publish --packagePath "${{ needs.package.outputs.vsix }}" -p "$VSCE_PAT"
 
   github-release:
     needs: package
