@@ -4,7 +4,8 @@ import { execFileSync } from 'child_process';
 import { readFileSync, readdirSync } from 'fs';
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const ALLOWED_EMAIL = /^\d+\+[A-Za-z0-9-]+@users\.noreply\.github\.com$|@example\.(com|invalid)$/;
+/** A GitHub no-reply address, GitHub's own address (it commits test merges), and placeholder domains. */
+const ALLOWED_EMAIL = /^\d+\+[A-Za-z0-9-]+@users\.noreply\.github\.com$|^noreply@github\.com$|@example\.(com|invalid)$/;
 const LOCAL_PATH = /\/Users\/[A-Za-z]|\/home\/[a-z]+\/|[A-Z]:\\Users\\/g;
 /** Generated or third-party files whose contents this project does not write. */
 const SKIPPED = new Set(['package-lock.json', 'scripts/check-pii.mjs']);
