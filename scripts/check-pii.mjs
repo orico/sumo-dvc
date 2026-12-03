@@ -10,10 +10,16 @@ const LOCAL_PATH = /\/Users\/[A-Za-z]|\/home\/[a-z]+\/|[A-Z]:\\Users\\/g;
 /** Generated or third-party files whose contents this project does not write. */
 const SKIPPED = new Set(['package-lock.json', 'scripts/check-pii.mjs']);
 
+/** Hides most of an address, so this check's own output (public CI logs) never repeats it. */
+function redact(email) {
+  const [user, domain] = email.split('@');
+  return `${user.slice(0, 1)}${'*'.repeat(Math.max(user.length - 1, 1))}@${domain}`;
+}
+
 function findings(name, text) {
   const found = [];
   for (const match of text.matchAll(EMAIL)) {
-    if (!ALLOWED_EMAIL.test(match[0])) found.push(`${name}: email ${match[0]}`);
+    if (!ALLOWED_EMAIL.test(match[0])) found.push(`${name}: email ${redact(match[0])}`);
   }
   for (const match of text.matchAll(LOCAL_PATH)) found.push(`${name}: local path ${match[0]}`);
   return found;
@@ -37,7 +43,7 @@ const emails = process.env.CI ? [] : [identityEmail(git('var', 'GIT_AUTHOR_IDENT
 const hasCommits = git('rev-list', '--all', '--max-count=1').trim().length > 0;
 if (hasCommits) emails.push(...git('log', '--all', '--format=%ae%n%ce').split('\n').filter(Boolean));
 for (const email of new Set(emails)) {
-  if (!ALLOWED_EMAIL.test(email)) problems.push(`git identity or history: email ${email}`);
+  if (!ALLOWED_EMAIL.test(email)) problems.push(`git identity or history: email ${redact(email)}`);
 }
 
 if (problems.length > 0) {
