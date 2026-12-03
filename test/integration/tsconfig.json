@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out/test/integration",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "vscode",
+      "mocha"
+    ],
+    "noEmitOnError": true
+  },
+  "include": [
+    "."
+  ]
+}

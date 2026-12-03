@@ -1,0 +1,135 @@
+{
+  "name": "sumo-dvc",
+  "displayName": "Sumo DVC — DVC & Git LFS highlighter",
+  "description": "Spot the heavyweights: colours DVC-tracked and Git LFS files and folders in the Explorer, even when git ignores them.",
+  "version": "0.1.0",
+  "publisher": "orico",
+  "author": {
+    "name": "Ori Cohen"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/orico/sumo-dvc.git"
+  },
+  "homepage": "https://github.com/orico/sumo-dvc#readme",
+  "bugs": {
+    "url": "https://github.com/orico/sumo-dvc/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "dvc",
+    "data version control",
+    "git lfs",
+    "lfs",
+    "large files",
+    "large file storage",
+    "datasets",
+    "data",
+    "mlops",
+    "machine learning",
+    "explorer",
+    "file decoration",
+    "highlight",
+    "colour",
+    "color",
+    "gitignore",
+    "badge",
+    "cursor"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.dvc",
+    "workspaceContains:**/dvc.lock",
+    "workspaceContains:**/.gitattributes"
+  ],
+  "contributes": {
+    "colors": [
+      {
+        "id": "sumoDvc.dvcForeground",
+        "description": "Colour of files and folders tracked by DVC.",
+        "defaults": {
+          "dark": "#E5C07B",
+          "light": "#B08800",
+          "highContrast": "#FFD700",
+          "highContrastLight": "#8A6A00"
+        }
+      },
+      {
+        "id": "sumoDvc.lfsForeground",
+        "description": "Colour of files stored in Git LFS, and of the folders that hold them.",
+        "defaults": {
+          "dark": "#56B6C2",
+          "light": "#0E7490",
+          "highContrast": "#00FFFF",
+          "highContrastLight": "#0B5563"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Sumo DVC",
+      "properties": {
+        "sumoDvc.dvc.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Colour files and folders tracked by DVC (.dvc files and dvc.lock outputs)."
+        },
+        "sumoDvc.lfs.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Colour files stored in Git LFS (filter=lfs in .gitattributes)."
+        },
+        "sumoDvc.badges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a DV or LF badge next to coloured files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint 'src/**/*.ts' 'test/**/*.ts'",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "vitest run",
+    "test:integration": "npm run build && tsc -p test/integration && node out/test/integration/runTests.js",
+    "check:pii": "node scripts/check-pii.mjs",
+    "icon": "node scripts/render-icon.mjs",
+    "package": "npm run build && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build -- --production"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.0.0",
+    "mocha": "^11.0.0",
+    "ovsx": "^1.4.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "ignore": "^7.0.5",
+    "yaml": "^2.9.1"
+  }
+}
